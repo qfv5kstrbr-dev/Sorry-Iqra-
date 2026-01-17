@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Iqra ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        font-family: "Comic Sans MS", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 320px;
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    .teddy {
+        font-size: 80px;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1f4d;
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 10px;
+        color: #ff4d6d;
+        font-weight: bold;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+        0% { bottom: -20px; opacity: 0; }
+        50% { opacity: 1; }
+        100% { bottom: 100%; opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="teddy">🧸</div>
+    <h1>I'm Sorry Iqra ❤️</h1>
+    <p id="typing"></p>
+    <button onclick="showLove()">Forgive Me? 🥺</button>
+    <div id="loveMsg" class="hidden">Yay! I love you so much Iqra 💖🐻</div>
+</div>
+
+<script>
+/* Typing effect */
+let text = "My cute teddy and I want to say sorry. I never want to hurt you. You mean everything to me.";
+let i = 0;
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 50);
+    }
+}
+typeEffect();
+
+/* Button effect */
+function showLove() {
+    document.getElementById("loveMsg").style.display = "block";
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
